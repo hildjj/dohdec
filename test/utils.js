@@ -1,4 +1,5 @@
 import {Transform} from 'node:stream';
+import assert from 'node:assert/strict';
 import path from 'node:path';
 import url from 'node:url';
 
@@ -23,13 +24,13 @@ export class Buf extends Transform {
   }
 }
 
-/** @import {ExecutionContext} from 'ava' */
+/** @import {TestContext} from 'node:test' */
 /** @import Nock from 'nock' */
 
 /**
  * Prepare the test environment for using nock.
  *
- * @param {ExecutionContext} test The AVA test suite.
+ * @param {TestContext} test The AVA test suite.
  * @param {Nock} nock The nock instance.
  * @param {URL} metaUrl The import.meta.url of the calling module.
  */
@@ -62,7 +63,7 @@ export function prepNock(test, nock, metaUrl) {
   Set NOCK_BACK_MODE=record`);
       }
     }
-    t.context.nockDone = nockDone;
+    t.context = {nockDone};
 
     if (nock.back.currentMode === 'record') {
       nock.enableNetConnect();
@@ -71,11 +72,11 @@ export function prepNock(test, nock, metaUrl) {
     }
   });
 
-  test.after(t => {
-    t.truthy(nock.isDone(), 'Ingore error if running selected tests');
+  test.after(() => {
+    assert(nock.isDone(), 'Ingore error if running selected tests');
   });
 
-  test.after.always(t => {
+  test.after(t => {
     // Ensure recording gets written, even if the tests don't all pass.
     // For example, TTLs might need to be tweaked.
     t.context.nockDone();

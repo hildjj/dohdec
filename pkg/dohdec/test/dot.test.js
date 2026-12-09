@@ -2,8 +2,9 @@ import {createServer, plainConnect} from 'mock-dns-server';
 import {Buffer} from 'node:buffer';
 import {DNS} from '../../../test/zones.js';
 import {DNSoverTLS} from '../lib/dot.js';
+import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import test from 'ava';
+import test from 'node:test';
 
 let mockServer = null;
 
@@ -11,7 +12,7 @@ test.before(async () => {
   mockServer = await createServer({zones: DNS});
 });
 
-test.after.always(() => new Promise((resolve, reject) => {
+test.after(() => new Promise((resolve, reject) => {
   mockServer.close(er => {
     mockServer = null;
     if (er) {
@@ -35,27 +36,27 @@ function create(cliOpts, duplexOpts) {
   });
 }
 
-test('lookup', async t => {
+test('lookup', async () => {
   const dot = create();
   const res = await dot.lookup('ietf.org');
   const [{name, type, data}] = res.answers;
-  t.is(name, 'ietf.org');
-  t.is(type, 'A');
-  t.is(data, '104.16.44.99');
+  assert.equal(name, 'ietf.org');
+  assert.equal(type, 'A');
+  assert.equal(data, '104.16.44.99');
   const srv = await dot.lookup('_xmpp-server._tcp.jabber.org', 'srv');
-  t.deepEqual(srv.answers[0].data, {
+  assert.deepEqual(srv.answers[0].data, {
     port: 5269,
     priority: 30,
     target: 'hermes2.jabber.org',
     weight: 30,
   });
   const buf = await dot.lookup('ietf.org', {decode: false});
-  t.truthy(Buffer.isBuffer(buf));
-  t.is(buf.length, 468, 'Check padding');
+  assert(Buffer.isBuffer(buf));
+  assert.equal(buf.length, 468, 'Check padding');
   await dot.close();
 });
 
-test('close with in-flight requests', async t => {
+test('close with in-flight requests', async () => {
   const dot = create();
   // eslint-disable-next-line no-empty-function
   dot._data = () => {}; // Ignore any data received
@@ -66,43 +67,45 @@ test('close with in-flight requests', async t => {
       dot.close();
     }
   });
-  await t.throwsAsync(dot.lookup('ietf.org'));
+  await assert.rejects(dot.lookup('ietf.org'));
 });
 
-test('immediate close', async t => {
+test('immediate close', async () => {
   const dot = create();
   dot.on('error', e => {
-    t.fail(`Should not get error: ${e.message}`);
+    assert.fail(`Should not get error: ${e.message}`);
   });
-  t.is(dot.socket, undefined);
+  assert.equal(dot.socket, undefined);
   await dot.close();
-  t.is(dot.socket, undefined);
+  assert.equal(dot.socket, undefined);
 
   // Clean up for shutdown
   dot.opts.socket.end();
 });
 
-test('hash fail', async t => {
+test('hash fail', async () => {
   const buf = Buffer.from('foo');
-  t.throws(() => DNSoverTLS.hashCert(buf, 'badAlg'));
-  t.throws(() => DNSoverTLS.hashCert('badCert'));
-  t.is(DNSoverTLS.hashCert(buf),
-    '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae');
+  assert.throws(() => DNSoverTLS.hashCert(buf, 'badAlg'));
+  assert.throws(() => DNSoverTLS.hashCert('badCert'));
+  assert.equal(
+    DNSoverTLS.hashCert(buf),
+    '2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae'
+  );
 
   const dot = create({
     hash: 'WRONG',
   });
-  await t.throwsAsync(dot.lookup('ietf.org'));
+  await assert.rejects(() => dot.lookup('ietf.org'));
 });
 
-test('bad cert', async t => {
+test('bad cert', async () => {
   const dot = create({
     host: 'untrusted-root.badssl.com',
   });
-  await t.throwsAsync(dot.lookup('ietf.org'), undefined, 'UNABLE_TO_VERIFY_LEAF_SIGNATURE');
+  await assert.rejects(() => dot.lookup('ietf.org'), {code: 'ERR_TLS_CERT_ALTNAME_INVALID'});
 });
 
-test('pin cert', async t => {
+test('pin cert', async () => {
   if (!crypto.X509Certificate) {
     // X509Certificate added in node 15.6.0
     return;
@@ -114,20 +117,20 @@ test('pin cert', async t => {
     ),
   });
   const res = await dot.lookup('ietf.org');
-  t.is(res.rcode, 'NOERROR');
+  assert.equal(res.rcode, 'NOERROR');
 });
 
-test('chunked reads', async t => {
+test('chunked reads', async () => {
   const dot = create();
   const resp = await dot.lookup('chunky.example', {id: 123});
-  t.is(resp.id, 123);
-  t.is(resp.rcode, 'NOERROR');
+  assert.equal(resp.id, 123);
+  assert.equal(resp.rcode, 'NOERROR');
 });
 
-test('bad id', async t => {
+test('bad id', async () => {
   const dot = create();
   let er = 0;
   dot.on('error', () => er++);
-  await t.throwsAsync(dot.lookup('badid.example'));
-  t.is(er, 1);
+  await assert.rejects(dot.lookup('badid.example'));
+  assert.equal(er, 1);
 });

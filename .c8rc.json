@@ -8,7 +8,6 @@
   ],
   "exclude": [
     "pkg/*/test/**",
-    "**/ava.config.js",
     "test/**"
   ]
 }

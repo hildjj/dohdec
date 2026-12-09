@@ -4,7 +4,7 @@ import {DNS} from '../../../test/zones.js';
 import {DnsCli} from '../lib/cli.js';
 import nock from 'nock';
 import stream from 'node:stream';
-import test from 'ava';
+import test from 'node:test';
 
 prepNock(test, nock, import.meta.url);
 let mockServer = null;
@@ -13,7 +13,7 @@ test.before(async () => {
   mockServer = await createServer({zones: DNS});
 });
 
-test.after.always(() => new Promise((resolve, reject) => {
+test.after(() => new Promise((resolve, reject) => {
   mockServer.close(er => {
     mockServer = null;
     if (er) {
@@ -111,35 +111,35 @@ async function cliMainTLS(...args) {
 
 test('help', async t => {
   let {err, out, code} = await cliMain('--help');
-  t.falsy(err);
-  t.is(out, HELP);
-  t.is(code, 'commander.helpDisplayed');
+  t.assert.ok(!err);
+  t.assert.equal(out, HELP);
+  t.assert.equal(code, 'commander.helpDisplayed');
 
   ({err, out, code} = await cliMain('-h'));
-  t.falsy(err);
-  t.is(out, HELP);
-  t.is(code, 'commander.helpDisplayed');
+  t.assert.ok(!err);
+  t.assert.equal(out, HELP);
+  t.assert.equal(code, 'commander.helpDisplayed');
 });
 
 test('main', async t => {
   const {out, err, code} = await cliMain('-2n', 'ietf.org', 'AAAA');
-  t.falsy(code);
-  t.falsy(err);
-  t.regex(out, /"data":\s*"2606:4700::6810:2d63"/);
+  t.assert.ok(!code);
+  t.assert.ok(!err);
+  t.assert.match(out, /"data":\s*"2606:4700::6810:2d63"/);
 });
 
 test('main get', async t => {
   const {out, err, code} = await cliMain('-2g', 'tools.ietf.org', 'AAAA');
-  t.falsy(code);
-  t.falsy(err);
-  t.regex(out, /data:\s*'2606:4700::6810:2c63'/);
+  t.assert.ok(!code);
+  t.assert.ok(!err);
+  t.assert.match(out, /data:\s*'2606:4700::6810:2c63'/);
 });
 
 test('tls', async t => {
   const {out, err, code} = await cliMainTLS('-t', 'ietf.org', 'AAAA');
-  t.is(err, null);
-  t.is(code, undefined);
-  t.is(out, `\
+  t.assert.equal(err, null);
+  t.assert.equal(code, undefined);
+  t.assert.equal(out, `\
 [
   {
     name: 'ietf.org',
@@ -155,39 +155,39 @@ test('tls', async t => {
 
 test('bad args', async t => {
   let res = await cliMain('-e', 'foo');
-  t.is(res.code, 'commander.invalidArgument');
+  t.assert.equal(res.code, 'commander.invalidArgument');
 
   res = await cliMain('-e', '24', '-b', '24');
-  t.is(res.code, 'commander.invalidArgument');
+  t.assert.equal(res.code, 'commander.invalidArgument');
 
   res = await cliMain('-b', '::1', '-e', 'foo');
-  t.is(res.code, 'commander.invalidArgument');
+  t.assert.equal(res.code, 'commander.invalidArgument');
 });
 
 test('TLS NXDOMAIN', async t => {
   const {code} = await cliMainTLS('-t', 'unknown.example');
-  t.is(code, 'dns.NXDOMAIN');
+  t.assert.equal(code, 'dns.NXDOMAIN');
 });
 
 test('HTTPS NXDOMAIN', async t => {
   const {code} = await cliMain('-2g', 'unknown.example');
-  t.is(code, 'dns.NXDOMAIN');
+  t.assert.equal(code, 'dns.NXDOMAIN');
 });
 
 test('no decode', async t => {
   const {out, code, err} = await cliMainTLS('-tnv', 'ietf.org');
-  t.is(code, undefined);
-  t.false(out[out.length - 1] === '\n');
-  t.true(err.length > 0);
+  t.assert.equal(code, undefined);
+  t.assert.notEqual(out[out.length - 1], '\n');
+  t.assert.ok(err.length > 0);
 });
 
 test('prompt', async t => {
   const inp = new Buf({encoding: 'utf8'});
   inp.end('\nunknown.example\nietf.org AAAA\n');
   const {out, code, err} = await cliMainTLS(inp, '-t');
-  t.is(code, undefined);
-  t.is(err, 'DNS error: NXDOMAIN\n\n1/2 errors\n');
-  t.is(out, `\
+  t.assert.equal(code, undefined);
+  t.assert.equal(err, 'DNS error: NXDOMAIN\n\n1/2 errors\n');
+  t.assert.equal(out, `\
 domain (rrtype)> domain (rrtype)> domain (rrtype)> [
   {
     name: 'ietf.org',
@@ -205,15 +205,15 @@ test('prompt error', async t => {
   const inp = new Buf({encoding: 'utf8'});
   inp.end('unknown.example\n');
   const {out, code, err} = await cliMainTLS(inp, '-t');
-  t.is(code, undefined);
-  t.is(err, 'DNS error: NXDOMAIN\n\n1/1 error\n');
-  t.is(out, 'domain (rrtype)> domain (rrtype)> ');
+  t.assert.equal(code, undefined);
+  t.assert.equal(err, 'DNS error: NXDOMAIN\n\n1/1 error\n');
+  t.assert.equal(out, 'domain (rrtype)> domain (rrtype)> ');
 });
 
 test('reverse ipv4', async t => {
   const {out, code} = await cliMainTLS('-t', '4.31.198.44');
-  t.is(code, undefined);
-  t.is(out, `\
+  t.assert.equal(code, undefined);
+  t.assert.equal(out, `\
 [
   {
     name: '44.198.31.4.in-addr.arpa',
@@ -229,8 +229,8 @@ test('reverse ipv4', async t => {
 
 test('reverse ipv6', async t => {
   const {out, code} = await cliMainTLS('-t', '2001:1900:3001:11::2c', 'PTR');
-  t.is(code, undefined);
-  t.is(out, `\
+  t.assert.equal(code, undefined);
+  t.assert.equal(out, `\
 [
   {
     name: 'c.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.1.0.0.1.0.0.3.0.0.9.1.1.0.0.2.ip6.arpa',
@@ -249,24 +249,24 @@ test('bad format', async t => {
     .get(uri => uri.includes('badformat.example'))
     .reply(200, {bad: 'format'});
   const {out} = await cliMain('-g', '-u', 'http://moo.example/dns', 'badformat.example');
-  t.is(out, "{ bad: 'format' }\n");
+  t.assert.equal(out, "{ bad: 'format' }\n");
 });
 
 test('deprecated options', async t => {
   const {err, code} = await cliMain('--tlsServer', '1.1.1.1');
-  t.is(err, "error: option '--tlsServer <serverIP>' argument '1.1.1.1' is invalid. Use '--host 1.1.1.1' instead\n");
-  t.is(code, 'commander.invalidArgument');
+  t.assert.equal(err, "error: option '--tlsServer <serverIP>' argument '1.1.1.1' is invalid. Use '--host 1.1.1.1' instead\n");
+  t.assert.equal(code, 'commander.invalidArgument');
 });
 
 test('udp', async t => {
   const {out, code} = await cliMain('--udp', '-v', 'ietf.org', 'MX');
-  t.is(code, undefined);
-  t.regex(out, /name: 'ietf.org'/);
+  t.assert.equal(code, undefined);
+  t.assert.match(out, /name: 'ietf.org'/);
 });
 
 test('tcp', async t => {
   const {err, out, code} = await cliMain('--tcp', 'ietf.org', 'MX');
-  t.is(err, null);
-  t.is(code, undefined);
-  t.regex(out, /name: 'ietf.org'/);
+  t.assert.equal(err, null);
+  t.assert.equal(code, undefined);
+  t.assert.match(out, /name: 'ietf.org'/);
 });

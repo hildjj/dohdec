@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint . --ext js",
-    "test": "ava",
+    "test": "node --test test/*.test.js",
     "types": "tsc",
     "check": "npm pack --dry-run",
     "link": "pnpm link ../dohdec"
@@ -32,15 +32,15 @@
     "dohdec": "bin/dohdec.js"
   },
   "dependencies": {
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "dohdec": "9.0.2"
   },
   "devDependencies": {
     "@types/dns-packet": "^5.6.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "mock-dns-server": "^2.0.0",
-    "nock": "^15.0.5",
+    "mock-dns-server": "^2.0.1",
+    "nock": "^15.0.7",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "engines": {
