@@ -1,0 +1,137 @@
+[
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=ietf.org&type=AAAA&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "ietf.org",
+                    "type": 28
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "ietf.org",
+                    "type": 28,
+                    "TTL": 94,
+                    "data": "2606:4700::6810:2d63"
+                },
+                {
+                    "name": "ietf.org",
+                    "type": 28,
+                    "TTL": 94,
+                    "data": "2606:4700::6810:2c63"
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a66255589b2c1f39-DEN",
+            "connection": "keep-alive",
+            "content-length": "256",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:59:17 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=tools.ietf.org&type=AAAA&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "tools.ietf.org",
+                    "type": 28
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "tools.ietf.org",
+                    "type": 28,
+                    "TTL": 300,
+                    "data": "2606:4700::6810:2c63"
+                },
+                {
+                    "name": "tools.ietf.org",
+                    "type": 28,
+                    "TTL": 300,
+                    "data": "2606:4700::6810:2d63"
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6625558dc92e769-DEN",
+            "connection": "keep-alive",
+            "content-length": "276",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:59:17 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=unknown.example&type=A&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 3,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "unknown.example",
+                    "type": 1
+                }
+            ],
+            "Authority": [
+                {
+                    "name": "",
+                    "type": 6,
+                    "TTL": 86302,
+                    "data": "a.root-servers.net. nstld.verisign-grs.com. 2026120700 1800 900 604800 86400"
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a66255592a235387-DEN",
+            "connection": "keep-alive",
+            "content-length": "246",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:59:17 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    }
+]

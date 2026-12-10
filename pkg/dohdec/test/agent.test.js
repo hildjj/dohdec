@@ -1,16 +1,17 @@
 import {Agent} from '../lib/agent.js';
-import test from 'ava';
+import assert from 'node:assert/strict';
+import test from 'node:test';
 
-test('agent', t => {
-  t.is(typeof Agent, 'function');
+test('agent', () => {
+  assert.equal(typeof Agent, 'function');
 
   const a = new Agent({
     closed: false,
   });
-  t.is(typeof a, 'object');
+  assert.equal(typeof a, 'object');
 });
 
-test('fetch', async t => {
+test('fetch', async () => {
   const res = await fetch('https://self-signed.badssl.com/', {
     dispatcher: new Agent({
       connect: {
@@ -18,6 +19,6 @@ test('fetch', async t => {
       },
     }),
   });
-  t.truthy(res);
-  t.truthy(res.ok);
+  assert(res);
+  assert(res.ok);
 });

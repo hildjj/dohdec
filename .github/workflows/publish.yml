@@ -31,7 +31,7 @@ jobs:
           publish_branch: gh-pages
           destination_dir: docs
       - run: pnpm pkg -r delete devDependencies scripts pnpm
-      - run: npm publish --access public --provenance
+      - run: npm stage publish --access public --provenance
         working-directory: pkg/dohdec
-      - run: npm publish --access public --provenance
+      - run: npm stage publish --access public --provenance
         working-directory: pkg/dohdec-cli

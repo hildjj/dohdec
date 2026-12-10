@@ -3,7 +3,7 @@ const IPV6_SERVER = 'http://ipv6.google.com/';
 /**
  * Is the Internet reachable with IPv6?
  *
- * @returns {boolean} Reachable?
+ * @returns {Promise<boolean>} Reachable?
  */
 export async function hasIPv6() {
   try {

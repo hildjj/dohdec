@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "test": "c8 ava",
+    "test": "c8 node --test pkg/*/test/*.test.js",
     "preall:check": "npm run lint && npm run test && npm run all:types && npm run all:docs",
     "all:check": "pnpm run -r --stream check",
     "all:docs": "pnpm run -r docs",
@@ -34,19 +34,18 @@
     "url": "git+https://github.com/hildjj/dohdec.git"
   },
   "devDependencies": {
-    "@cto.af/eslint-config": "^7.0.4",
+    "@cto.af/eslint-config": "^7.0.6",
     "@cto.af/monopub": "2.0.2",
-    "@eslint/markdown": "^8.0.3",
-    "ava": "^8.3.0",
-    "eslint": "^10.14.0",
-    "eslint-plugin-ava": "^18.0.0",
-    "eslint-plugin-jsdoc": "^65.4.2",
-    "mock-dns-server": "^2.0.0",
-    "package-extract": "^4.0.2",
+    "@cto.af/ncurc": "^0.0.3",
+    "@eslint/markdown": "^9.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.6.3",
+    "mock-dns-server": "^2.0.1",
+    "package-extract": "^4.0.3",
     "superc8": "^12.7.0",
     "typedoc": "^0.28.20"
   },
-  "packageManager": "pnpm@12.17.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22"
   }

@@ -1,0 +1,276 @@
+[
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "POST",
+        "path": "/dns-query",
+        "body": "0000012000010000000000010469657466036f72670000010001000029100000008000005b000c0057000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "status": 200,
+        "response": "000081a000010003000000010469657466036f72670000010001c00c000100010000012c000468102c63c00c000100010000012c000468102d63c00c002e00010000012c005c00010d020000012c6b17d12a6b15120a86c90469657466036f72670021862063a66be5e28b7e5da0f44a7a1b850f16e51cd329672f35ed5c9eb1079116cb7ad31c9ecde25f9ef5541caa0b9e7541f8f0b6c1ff26343236cb0e79201d00002904d0000080000127000c0123000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da5ac3be765-DEN",
+            "connection": "keep-alive",
+            "content-length": "468",
+            "content-type": "application/dns-message",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": true
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?dns=AAABAAABAAAAAAABBGlldGYDb3JnAAAcAAEAACkQAAAAAAAAWwAMAFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "body": "",
+        "status": 200,
+        "response": "0000818000010002000000010469657466036f726700001c0001c00c001c00010000012c001026064700000000000000000068102c63c00c001c00010000012c001026064700000000000000000068102d6300002904d0000000000177000c01730000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da66a679940-DEN",
+            "connection": "keep-alive",
+            "content-length": "468",
+            "content-type": "application/dns-message",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": true
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=datatracker.ietf.org&type=A&do=1&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "datatracker.ietf.org",
+                    "type": 1
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "datatracker.ietf.org",
+                    "type": 1,
+                    "TTL": 300,
+                    "data": "104.16.44.99"
+                },
+                {
+                    "name": "datatracker.ietf.org",
+                    "type": 1,
+                    "TTL": 300,
+                    "data": "104.16.45.99"
+                },
+                {
+                    "name": "datatracker.ietf.org",
+                    "type": 46,
+                    "TTL": 300,
+                    "data": "A 13 3 300 1796722986 1796542986 34505 ietf.org. QbM27q/X+kDiUrIsJBp+jtBVMsPazgzTehYKUJIx3cRNuoOi2f6geZrWpKQ/+RBurUaqOJrZGvnVv9n50BWOZw=="
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da6b8b8a5f9-DEN",
+            "connection": "keep-alive",
+            "content-length": "474",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=ietf.org&type=MX&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "ietf.org",
+                    "type": 15
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "ietf.org",
+                    "type": 15,
+                    "TTL": 60,
+                    "data": "0 mx.ietf.org."
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da71d77b7cf-DEN",
+            "connection": "keep-alive",
+            "content-length": "181",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "POST",
+        "path": "/dns-query",
+        "body": "\u0000\u0000\u0001\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0001\u0004ietf\u0003org\u0000\u0000\u0001\u0000\u0001\u0000\u0000)\u0010\u0000\u0000\u0000\u0000\u0000\u0000[\u0000\f\u0000W\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+        "status": 200,
+        "response": "0000818000010002000000010469657466036f72670000010001c00c000100010000012c000468102c63c00c000100010000012c000468102d6300002904d000000000018f000c018b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da769c75346-DEN",
+            "connection": "keep-alive",
+            "content-length": "468",
+            "content-type": "application/dns-message",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": true
+    },
+    {
+        "scope": "https://dns.google.com:443",
+        "method": "GET",
+        "path": "/resolve?name=ietf.org&type=A&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": [
+            "1f8b08000000000002ff9d8e4d0b83301044ff8aec5942a2f6c3dc448fbdd47a2b3d04ba16a14924592945fcefdd16eab5d0db30f31ecc0c27323445d03285ae06dd9b7bc414da063485e99daa6faad6ae6e56f03861a4c13bd0e7199cb1081a06a45ef8701390023d47aed47261dfc507861f20bfe80ea073c97fae860c534a16426d455188b28425fdd3de7c6cbe517b6bd1114f2dc6d1bb88491fbc4d94dc33980955e642653b01cb0bdb2c98fc1d010000"
+        ],
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "cache-control": "private, max-age=300",
+            "content-encoding": "gzip",
+            "content-type": "application/json; charset=UTF-8",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "expires": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "HTTP server (unknown)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+            "transfer-encoding": "chunked",
+            "x-content-type-options": "nosniff",
+            "x-frame-options": "SAMEORIGIN",
+            "x-xss-protection": "0"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=ietf.org&type=A&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": true,
+            "CD": false,
+            "Question": [
+                {
+                    "name": "ietf.org",
+                    "type": 1
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "ietf.org",
+                    "type": 1,
+                    "TTL": 300,
+                    "data": "104.16.44.99"
+                },
+                {
+                    "name": "ietf.org",
+                    "type": 1,
+                    "TTL": 300,
+                    "data": "104.16.45.99"
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da8af037b26-DEN",
+            "connection": "keep-alive",
+            "content-length": "239",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:43:06 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    },
+    {
+        "scope": "https://cloudflare-dns.com:443",
+        "method": "GET",
+        "path": "/dns-query?name=ietf.org&type=MX&do=1&cd=1&random_padding=0",
+        "body": "",
+        "status": 200,
+        "response": {
+            "Status": 0,
+            "TC": false,
+            "RD": true,
+            "RA": true,
+            "AD": false,
+            "CD": true,
+            "Question": [
+                {
+                    "name": "ietf.org",
+                    "type": 15
+                }
+            ],
+            "Answer": [
+                {
+                    "name": "ietf.org",
+                    "type": 15,
+                    "TTL": 60,
+                    "data": "0 mx.ietf.org."
+                },
+                {
+                    "name": "ietf.org",
+                    "type": 46,
+                    "TTL": 60,
+                    "data": "MX 13 2 60 1796722986 1796542986 34505 ietf.org. yFpq3VrRJK322y1tGN6Z0VzApMi0RXboMfSOjHuMfqlanu9TLsLzMDXEdiHz+X6ARlPY+1rOAKB3oQvwoOCEgw=="
+                }
+            ]
+        },
+        "rawHeaders": {
+            "access-control-allow-origin": "*",
+            "alt-svc": "h3=\":443\"; ma=86400",
+            "cf-ray": "a6623da8ea998b71-DEN",
+            "connection": "keep-alive",
+            "content-length": "367",
+            "content-type": "application/dns-json",
+            "date": "Mon, 07 Dec 2026 08:43:07 GMT",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff"
+        },
+        "responseIsBinary": false
+    }
+]
