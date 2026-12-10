@@ -79,6 +79,6 @@ export function prepNock(test, nock, metaUrl) {
   test.after(t => {
     // Ensure recording gets written, even if the tests don't all pass.
     // For example, TTLs might need to be tweaked.
-    t.context.nockDone();
+    t.context?.nockDone?.();
   });
 }
